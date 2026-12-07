@@ -20,6 +20,6 @@
   "license": "GPL-2.0-or-later",
   "devDependencies": {
     "vitest": "^5.1.2",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.171.0"
   }
 }
