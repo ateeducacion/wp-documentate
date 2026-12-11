@@ -28,7 +28,6 @@ class WP_UnitTest_Factory_For_Documentate_Document extends WP_UnitTest_Factory_F
 			'post_status'  => 'private',
 			'post_type'    => 'documentate_document',
 			'post_content' => '',
-			'meta_input'   => array(),
 		);
 	}
 
