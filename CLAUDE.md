@@ -25,7 +25,7 @@ its area — `wp-plugin-development` (hooks, Settings API, packaging),
 `wp-rest-api` (routes, permission callbacks, schema),
 `wp-plugin-directory-guidelines` (`readme.txt`, licensing, what
 `make check-plugin` enforces), `blueprint` (`blueprint.json`, Playground),
-`wp-performance`, `wp-project-triage`, `wp-plugin-security`, `security-audit`,
+`wp-performance`, `wp-project-triage`, `wp-plugin-security`,
 `testing` (PHPUnit structure, mocking, coverage).
 Never reformat or edit a skill in place. Details in `AGENTS.md`.
 

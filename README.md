@@ -136,14 +136,11 @@ Reusable procedures ship as agent skills in `.agents/skills/` and
 | `wp-performance` | Backend profiling (WP-CLI profile/doctor, autoload, object cache, cron, HTTP API) |
 | `wp-project-triage` | Inspect what kind of WordPress repo this is before changing tooling |
 | `wp-plugin-security` | Input, output, AJAX/REST, capabilities, files |
-| `security-audit` | Vulnerability hunting and finding validation |
 | `testing` | PHPUnit tests: structure, mocking, data providers, coverage (≥ 90 % here) |
 
 The WordPress ones come from [`WordPress/agent-skills`](https://github.com/WordPress/agent-skills)
 (GPL-2.0-or-later), `wp-plugin-security` from
 [`fernandotellado/ai-skills`](https://github.com/fernandotellado/ai-skills),
-`security-audit` from
-[`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill),
 `testing` from
 [`dr-robert-li/cowork-wordpress-expert`](https://github.com/dr-robert-li/cowork-wordpress-expert) (MIT).
 All are vendored verbatim — do not reformat or patch them locally. Add or refresh

@@ -64,7 +64,6 @@ Load only the skill relevant to the task. Local contracts override generic examp
 - [documentate-generation](.agents/skills/documentate-generation/SKILL.md): Office templates, PDF layouts and conversion.
 - [github-actions-hardening](.agents/skills/github-actions-hardening/SKILL.md): Author/review GitHub Actions workflows.
 - [playwright-cli](.agents/skills/playwright-cli/SKILL.md): Terminal browser exploration; keep the existing test runner.
-- [security-audit](.agents/skills/security-audit/SKILL.md): Requested vulnerability audits.
 - [testing](.agents/skills/testing/SKILL.md): PHPUnit test design; local coverage rules win.
 - [wp-performance](.agents/skills/wp-performance/SKILL.md): Measured backend performance work.
 - [wp-plugin-development](.agents/skills/wp-plugin-development/SKILL.md): WordPress hooks, lifecycle and settings.
