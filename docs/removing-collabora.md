@@ -418,8 +418,6 @@ nothing talks to:
 - `ARCHITECTURE.md` — lines 9 and 29-34 document the conversion layer as a
   component. Replace with the native PDF pipeline.
 - `AGENTS.md` — lines 18 and 332.
-- `CLAUDE.md` line 12 and `GEMINI.md` line 12, both of which say "optionally
-  Collabora / ZetaJS for format conversion".
 - `docs/autofirma.md` line 5 — **already inaccurate today.** It claims the PDF for
   signing is converted through Collabora or LibreOffice WASM; since the native
   renderer landed, it comes from `Documentate_Pdf_Generator`. Fix it whether or

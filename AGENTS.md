@@ -27,7 +27,9 @@ permissions, generation engines and the `/documentate/` application.
 ## Verification
 
 `make up` uses the Docker configuration at `.wp-env.docker.json` (8989/8990);
-keep it distinct from the lightweight `.wp-env.json` configuration.
+keep it distinct from the lightweight `.wp-env.json` configuration. Log in at
+<http://localhost:8989> with `admin`/`password`. `make seed-demo` creates or completes
+the demo data (`make up` already runs it) and `make reset-demo` removes what E2E leaves.
 
 - PHP: `make lint`, `make phpmd`, `make test`; `FILE=` / `FILTER=` narrow PHPUnit.
 - `make check`: lint, PHPMD, Plugin Check and PHPUnit; it does not run E2E.
@@ -38,15 +40,21 @@ keep it distinct from the lightweight `.wp-env.json` configuration.
 
 Preserve the 90% project/patch PHP coverage gates and JS module floors. Do not
 hide code with ignores/excludes, weaken thresholds, or add assertion-free tests.
-The PHPMD baseline may shrink but must not grow; use `phpmd-baseline.xml` only
-through the existing gate. [Testing notes](.agents/references/testing.md) explain
-coverage attribution and baseline handling.
+[Testing notes](.agents/references/testing.md) explain coverage attribution and
+baseline handling.
+
+### Complexity budget
+
+`phpmd.xml` sets it: cyclomatic complexity 15, NPath 500, methods of 150 lines, classes
+of 2500 lines and class complexity 100. `make phpmd` fails on anything outside
+`phpmd-baseline.xml`, which holds inherited OpenTBS debt. The baseline may shrink but
+must not grow: split the method or class instead.
 
 ## Working conventions
 
 - Branches use English names with `feature/` or `hotfix/`; PRs target `main`.
-- Follow the repository PHPCS ruleset and current source. English PHPDoc precedes
-  functions/methods. Unslash request data before sanitizing; escape at output.
+- Follow the repository PHPCS ruleset and current source (tabs in PHP). English PHPDoc
+  precedes functions/methods. Unslash request data before sanitizing; escape at output.
 - Check capabilities and resource ownership as well as nonces at write boundaries;
   follow the full caller chain before declaring a deliberately delegated guard missing.
 - Read only the domain docs needed by the task. Keep changes focused and report
@@ -92,5 +100,6 @@ installed skills, and opens a review PR on `main`. It never merges updates.
 Review prompt diffs as behavior changes. PRs made with the default GitHub token
 may not trigger CI; do not assume green checks will appear automatically.
 
-Maintainer preference: use `actions/checkout@v7` and
-`erseco/update-agent-skills@v1`. Use `peter-evans/create-pull-request@v8` too. Keep all actions in the skill-update workflow on version tags, not SHAs.
+Maintainer preference: in the skill-update workflow, `actions/checkout@v7` and
+`peter-evans/create-pull-request@v8` use version tags, while
+`erseco/update-agent-skills` is pinned to the commit SHA of a reviewed release.
